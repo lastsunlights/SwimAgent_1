@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SwimAgent</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <strong>SwimAgent</strong>
+            <span>游泳训练管理</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+          <button class="nav-item active" data-view="dashboard">工作台</button>
+          <button class="nav-item" data-view="athletes">运动员</button>
+          <button class="nav-item" data-view="calendar">训练日历</button>
+          <button class="nav-item" data-view="tests">测试成绩</button>
+          <button class="nav-item" data-view="ai">AI 助手</button>
+        </nav>
+
+        <div class="coach-card">
+          <span>教练模式</span>
+          <strong>王教练</strong>
+          <p>海豚青年队 · A 组</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">今日概览</p>
+            <h1 id="pageTitle">教练工作台</h1>
+          </div>
+          <div class="topbar-actions">
+            <select id="athleteSelect" aria-label="选择日历范围"></select>
+            <button class="primary-action" id="newSession">新增训练</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboardView">
+          <div class="metric-grid">
+            <article class="metric">
+              <span>今日训练</span>
+              <strong id="todaySessionCount">0</strong>
+              <p>节训练课</p>
+            </article>
+            <article class="metric">
+              <span>本周训练量</span>
+              <strong id="weeklyDistance">0m</strong>
+              <p>已排计划距离</p>
+            </article>
+            <article class="metric">
+              <span>完成率</span>
+              <strong>88%</strong>
+              <p>最近 7 天</p>
+            </article>
+            <article class="metric">
+              <span>待处理反馈</span>
+              <strong>3</strong>
+              <p>运动员训练反馈</p>
+            </article>
+          </div>
+
+          <div class="content-grid dashboard-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">训练安排</p>
+                  <h2>今日训练</h2>
+                </div>
+                <button class="ghost-action" data-view-link="calendar">进入日历</button>
+              </div>
+              <div id="todayList" class="session-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="athletesView">
+          <div class="split-layout">
+            <section class="panel athlete-list-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">运动员管理</p>
+                  <h2>队员列表</h2>
+                </div>
+                <div class="list-actions">
+                  <input class="search-input" id="athleteSearch" placeholder="搜索姓名" />
+                  <button class="primary-action" id="newAthlete" type="button">添加运动员</button>
+                </div>
+              </div>
+              <div id="athleteList" class="athlete-list"></div>
+            </section>
+
+            <section class="panel athlete-detail-panel">
+              <div id="athleteDetail"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="calendarView">
+          <div class="calendar-layout">
+            <section class="panel calendar-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">训练日历</p>
+                  <h2 id="calendarTitle">五月训练安排</h2>
+                </div>
+                <div class="month-nav" aria-label="月份导航">
+                  <button type="button" id="prevMonth">‹</button>
+                  <select id="yearSelect" aria-label="选择年份"></select>
+                  <select id="monthSelect" aria-label="选择月份"></select>
+                  <button type="button" id="nextMonth">›</button>
+                </div>
+              </div>
+              <div class="calendar-grid" id="calendarGrid"></div>
+              <div class="day-detail" id="dayDetail"></div>
+            </section>
+
+            <section class="panel editor-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">结构化训练</p>
+                  <h2>新增训练安排</h2>
+                </div>
+              </div>
+              <form id="sessionForm" class="form-stack">
+                <label>
+                  训练对象
+                  <select id="sessionAthlete"></select>
+                </label>
+                <label>
+                  训练标题
+                  <input id="sessionTitle" value="自由泳配速训练" />
+                </label>
+                <label>
+                  训练日期
+                  <input id="sessionDate" type="date" />
+                </label>
+                <label>
+                  训练类型
+                  <select id="sessionType">
+                    <option>耐力</option>
+                    <option>速度</option>
+                    <option>技术</option>
+                    <option>恢复</option>
+                    <option>测试</option>
+                  </select>
+                </label>
+
+                <div class="set-editor">
+                  <div class="set-editor-head">
+                    <strong>[组数, 距离, 项目, 包干时间]</strong>
+                    <button type="button" class="ghost-action" id="addSet">添加训练组</button>
+                  </div>
+                  <div class="set-table" id="setTable"></div>
+                </div>
+
+                <label>
+                  教练备注
+                  <textarea id="coachNotes" rows="3">注意每组后 15 秒记录心率，最后两组保持动作稳定。</textarea>
+                </label>
+
+                <button class="primary-action" type="submit">添加到日历</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="testsView">
+          <div class="content-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">成绩录入</p>
+                  <h2>新增测试</h2>
+                </div>
+              </div>
+              <form id="testForm" class="form-stack">
+                <label>
+                  项目
+                  <input id="testEvent" value="100m 自由泳" />
+                </label>
+                <label>
+                  成绩
+                  <input id="testTime" value="01:05.38" />
+                </label>
+                <label>
+                  泳池规格
+                  <select id="poolLength">
+                    <option>50m</option>
+                    <option>25m</option>
+                  </select>
+                </label>
+                <label>
+                  教练评语
+                  <textarea id="testNotes" rows="4">前 50m 节奏稳定，后程打腿略弱。</textarea>
+                </label>
+                <button class="primary-action" type="submit">保存测试成绩</button>
+              </form>
+            </section>
+
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">成绩趋势</p>
+                  <h2 id="testTitle">测试历史</h2>
+                </div>
+              </div>
+              <div id="testHistory" class="test-history"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="aiView">
+          <div class="content-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">AI 扩展预留</p>
+                  <h2>训练洞察</h2>
+                </div>
+                <button class="ghost-action" id="generateInsight">生成摘要</button>
+              </div>
+              <div id="aiInsight" class="insight-box"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">数据来源</p>
+                  <h2>可分析内容</h2>
+                </div>
+              </div>
+              <ul class="plain-list">
+                <li>训练组向量</li>
+                <li>完成率和 RPE</li>
+                <li>测试成绩趋势</li>
+                <li>教练备注和运动员反馈</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="src/main.js"></script>
+  </body>
+</html>
